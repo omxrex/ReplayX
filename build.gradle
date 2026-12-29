@@ -48,6 +48,12 @@ java {
 	targetCompatibility = JavaVersion.VERSION_25
 }
 
+// Keep the sources archive out of Fabric's mod discovery: without fabric.mod.json a
+// misplaced sources jar is ignored instead of crashing with missing mixin classes.
+tasks.named('sourcesJar') {
+	exclude 'fabric.mod.json', '*.mixins.json', 'assets/**'
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
