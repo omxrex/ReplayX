@@ -14,7 +14,8 @@ Designed for both desktop and low-end hardware (including PojavLauncher on Andro
 | Java runtime | **25** (`>=25`, required by Minecraft 26.2) |
 | Fabric Loader | **0.20.1+** |
 | Fabric API | **0.161.2+26.2** |
-| Iris Shaders (optional, for shaders in exports) | **1.11.4+mc26.2** (+ Sodium if required by your Iris build) |
+| Sodium (required by Iris) | **0.9.x**, e.g. `sodium-fabric-0.9.2+mc26.2.jar` |
+| Iris Shaders (optional, for shaders in exports) | **1.11.4+mc26.2** (needs Sodium `0.9.x`) |
 | FFmpeg (optional) | any build with `libx264`; otherwise the bundled pure-Java encoder is used |
 
 All dependencies are free/open-source. No paid services, API keys, or proprietary libraries are used.
@@ -28,7 +29,7 @@ All dependencies are free/open-source. No paid services, API keys, or proprietar
 1. Install Fabric Loader `0.20.1+` for Minecraft `26.2` using the official Fabric Installer (Java 25).
 2. Put `fabric-api-0.161.2+26.2.jar` in `.minecraft/mods/`.
 3. Copy **`build/libs/replayx-1.0.0.jar`** into `.minecraft/mods/`.
-4. *(Optional)* Install Iris Shaders `1.11.4+mc26.2` and put shader packs into `.minecraft/shaderpacks/`.
+4. *(Optional, for shaders in exports)* Install **Sodium `0.9.x`** (`sodium-fabric-0.9.2+mc26.2.jar`) **and** Iris Shaders `1.11.4+mc26.2` in `.minecraft/mods/`, then put shader packs into `.minecraft/shaderpacks/`. Iris 1.11.4+mc26.2 will refuse to start without Sodium `0.9.x`.
 5. Launch Minecraft 26.2. A small purple ReplayX button appears **directly beside the Multiplayer button on the main menu** — click it to open the full mod UI without entering a world.
 
 ### PojavLauncher (Android)
@@ -36,7 +37,7 @@ All dependencies are free/open-source. No paid services, API keys, or proprietar
 1. Select a **Java 25** runtime in PojavLauncher.
 2. Install Fabric Loader `0.20.1+` for `26.2`.
 3. Copy Fabric API and `replayx-1.0.0.jar` into the game's `mods/` folder.
-4. *(Optional)* Install Iris for shader-enabled renders.
+4. *(Optional, for shaders in exports)* Install Sodium `0.9.x` and Iris for shader-enabled renders.
 5. No external FFmpeg binary is needed: ReplayX bundles the pure-Java JCodec H.264 encoder inside its JAR.
 
 ### Build from Source
@@ -182,7 +183,8 @@ ReplayX/
 
 ## Troubleshooting
 
-- **"Require Shaders is enabled but no Iris shader pack is active"** — install Iris for 26.2, select a pack via *Settings → Iris Shader Screen* or *Rendering Studio → Shader Pack*, and retry.
+- **"Mod 'Iris' requires any 0.9.x version of sodium, which is missing!"** — install `sodium-fabric-0.9.2+mc26.2.jar` (any Sodium `0.9.x` for 26.2) alongside Iris in `mods/`. ReplayX itself does not need Sodium; this is Iris's own dependency.
+- **"Require Shaders is enabled but no Iris shader pack is active"** — install Sodium `0.9.x` + Iris for 26.2, select a pack via *Settings → Iris Shader Screen* or *Rendering Studio → Shader Pack*, and retry.
 - **"FFmpeg executable not found"** — switch *Encoder* to **Auto** or **Built-in H.264**, or set a valid `ffmpeg` path in `config/replayx.json`.
 - **Low FPS while recording** — lower *Gameplay View* to 2 chunks and/or *Record Radius*; adjust *Queued Chunks* and *Tracked Entities* in Settings.
 - **Slow exports / high memory use** — enable *Low-Memory Mode*, lower resolution/FPS/quality, and disable heavy shader packs.
