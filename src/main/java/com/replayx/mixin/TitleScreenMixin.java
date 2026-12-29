@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Adds a clean, small 20x20 ReplayMod-style button right beside Multiplayer on the Minecraft Main Menu.
@@ -31,13 +31,12 @@ public abstract class TitleScreenMixin extends Screen {
 	}
 
 	@Inject(method = "createNormalMenuOptions", at = @At("TAIL"))
-	private void replayx$addReplayButton(int y, int rowHeight, CallbackInfo ci) {
-		// In TitleScreen.createNormalMenuOptions, vanilla reassigns its local `y` after
-		// each of the 3 buttons (Singleplayer, Multiplayer, Online/Realms), so at TAIL
-		// `y` equals y0 + 3*rowHeight. Multiplayer therefore sits at y - 2*rowHeight.
+	private void replayx$addReplayButton(int y, int rowHeight, CallbackInfoReturnable<Integer> cir) {
+		// createNormalMenuOptions returns the Y of the third button (Online/Realms),
+		// i.e. y0 + 2*rowHeight. Multiplayer is one row above that: return - rowHeight.
 		// Place our small 20x20 button cleanly to the right of Multiplayer (which ends at width/2 + 100).
 		int btnX = this.width / 2 + 104;
-		int btnY = y - 2 * rowHeight;
+		int btnY = cir.getReturnValue() - rowHeight;
 
 		Button replayBtn = new Button(
 				btnX, btnY, 20, 20,
