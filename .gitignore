@@ -1,0 +1,22 @@
+# Gradle / Fabric Loom
+.gradle/
+build/
+run/
+logs/
+!.gitkeep
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config / keys
+local.properties
+*.log

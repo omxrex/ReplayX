@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "com.replayx.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"CameraMixin",
+		"ClientPacketListenerAccessor",
+		"ClientPacketListenerMixin",
+		"GameRendererMixin",
+		"IntegratedServerMixin",
+		"LocalPlayerMixin",
+		"TitleScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

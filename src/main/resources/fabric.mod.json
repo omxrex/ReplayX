@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "replayx",
+	"version": "${version}",
+	"name": "ReplayX",
+	"description": "Replay & cinematic rendering mod for Minecraft 26.2: record up to 32 chunks while playing at low view distance, scrub timelines, build smooth camera paths, and export real H.264 MP4 videos with active Iris Shaders.",
+	"authors": [
+		"ReplayX Team"
+	],
+	"license": "MIT",
+	"icon": "assets/replayx/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.replayx.ReplayXClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "replayx.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
